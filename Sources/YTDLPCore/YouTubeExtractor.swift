@@ -85,9 +85,15 @@ public struct YouTubeExtractor: VideoExtractor {
     // MARK: Network
 
     private func fetchPlayerResponse(videoID: String) async throws -> PlayerResponse {
-        var request = URLRequest(url: Self.playerEndpoint.appending(queryItems: [
-            URLQueryItem(name: "key", value: Self.innertubeAPIKey),
-        ]))
+        // NOTE: `URL.appending(queryItems:)` does not exist in
+        // swift-corelibs-foundation on Linux (Swift 5.10), so build the URL
+        // with URLComponents, which exists on both platforms.
+        var components = URLComponents(url: Self.playerEndpoint, resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "key", value: Self.innertubeAPIKey)]
+        guard let playerURL = components?.url else {
+            throw ExtractorError.networkFailure("Cannot build player URL")
+        }
+        var request = URLRequest(url: playerURL)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let body: [String: Any] = [
@@ -102,7 +108,7 @@ public struct YouTubeExtractor: VideoExtractor {
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
         let (data, response): (Data, URLResponse)
         do {
-            (data, response) = try await session.data(for: request)
+            (data, response) = try await session.fetchData(for: request)
         } catch {
             throw ExtractorError.networkFailure(error.localizedDescription)
         }
@@ -129,7 +135,7 @@ public struct YouTubeExtractor: VideoExtractor {
             URLQueryItem(name: "format", value: "json"),
         ]
         guard let url = components?.url else { return nil }
-        guard let (data, _) = try? await session.data(from: url) else { return nil }
+        guard let (data, _) = try? await session.fetchData(from: url) else { return nil }
         return try? JSONDecoder().decode(OEmbedResponse.self, from: data)
     }
 
@@ -160,7 +166,7 @@ public struct YouTubeExtractor: VideoExtractor {
 
         var title = response.videoDetails?.title
         var uploader = response.videoDetails?.author
-        var thumbnail = response.videoDetails?.thumbnail?.thumbnails.last?.url
+        var thumbnail = response.videoDetails?.thumbnail?.thumbnails?.last?.url
         let duration = response.videoDetails?.lengthSeconds.flatMap(Double.init)
 
         if title == nil || title?.isEmpty == true {
