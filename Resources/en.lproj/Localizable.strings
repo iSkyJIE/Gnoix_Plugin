@@ -1,0 +1,46 @@
+/* YTDLPPlugin — English */
+/* Keys are semantic identifiers; Simplified Chinese is the base language in zh-Hans.lproj/Localizable.strings. Language follows the system / host setting, see Localization.swift. */
+
+"plugin.title" = "YT-DLP";
+
+"home.urlPlaceholder" = "Paste a video link…";
+"home.paste" = "Paste";
+"home.resolve" = "Resolve";
+"home.resolving" = "Resolving…";
+"home.hint" = "YouTube and generic web video links are supported";
+"home.history" = "History";
+"home.emptyHistory" = "No history yet";
+"home.clearHistory" = "Clear history";
+"home.downloadBest" = "Download best quality";
+"home.downloadSelected" = "Download selected format";
+"home.play" = "Play";
+"home.formats" = "Available formats";
+"home.cipheredNote" = "Some formats are unavailable due to signature encryption";
+"home.downloading" = "Downloading…";
+"home.downloaded" = "Saved to the downloads folder";
+"home.audioOnly" = "Audio only";
+"home.videoOnly" = "Video only";
+"home.combined" = "Combined";
+"home.sizeUnknown" = "Size unknown";
+
+"home.error.invalidURL" = "Invalid link";
+"home.error.network" = "Network error — check your connection";
+"home.error.noFormats" = "No downloadable formats found";
+"home.error.cipheredOnly" = "All formats for this video are signature-encrypted and not supported yet";
+"home.error.resolveFailed" = "Failed to resolve";
+"home.error.unsupported" = "This site is not supported yet";
+
+"settings.title" = "YT-DLP Settings";
+"settings.format" = "Format preference";
+"settings.format.best" = "Best combined format";
+"settings.format.bestVideoAudio" = "Best video + best audio";
+"settings.format.audioOnly" = "Audio only";
+"settings.maxHeight" = "Max quality";
+"settings.maxHeight.unlimited" = "No limit";
+"settings.storage" = "Storage";
+"settings.cacheUsage" = "Cache usage";
+"settings.clearCache" = "Clear cache";
+"settings.cacheCleared" = "Cache cleared";
+"settings.about" = "About";
+"settings.aboutText" = "This plugin is a Swift-native port of yt-dlp's core concepts, not a complete port: YouTube and generic web pages only, no login, no signature deciphering, no transcoding. See README and docs/YTDLP-MAPPING.md.";
+"settings.version" = "Version";
