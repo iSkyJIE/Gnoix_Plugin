@@ -1,0 +1,350 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		200000000000000000000001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000001 /* Models.swift */; };
+		200000000000000000000002 /* FormatSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000002 /* FormatSelector.swift */; };
+		200000000000000000000003 /* YouTubeExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000003 /* YouTubeExtractor.swift */; };
+		200000000000000000000004 /* GenericExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000004 /* GenericExtractor.swift */; };
+		200000000000000000000005 /* ExtractorRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000005 /* ExtractorRegistry.swift */; };
+		200000000000000000000006 /* FilenameSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000006 /* FilenameSanitizer.swift */; };
+		200000000000000000000007 /* DownloadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000007 /* DownloadService.swift */; };
+		200000000000000000000008 /* YTDLPPluginEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000008 /* YTDLPPluginEntry.swift */; };
+		200000000000000000000009 /* YTDLPModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000009 /* YTDLPModule.swift */; };
+		20000000000000000000000A /* YTDLPHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30000000000000000000000A /* YTDLPHomeView.swift */; };
+		20000000000000000000000B /* YTDLPSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30000000000000000000000B /* YTDLPSettingsView.swift */; };
+		20000000000000000000000C /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30000000000000000000000C /* Localization.swift */; };
+		20000000000000000000000D /* GnoixPluginKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 30000000000000000000000E /* GnoixPluginKit.framework */; };
+		20000000000000000000000E /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 30000000000000000000000F /* Localizable.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10000000000000000000000D /* YTDLPPlugin.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = YTDLPPlugin.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		300000000000000000000001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		300000000000000000000002 /* FormatSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatSelector.swift; sourceTree = "<group>"; };
+		300000000000000000000003 /* YouTubeExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeExtractor.swift; sourceTree = "<group>"; };
+		300000000000000000000004 /* GenericExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenericExtractor.swift; sourceTree = "<group>"; };
+		300000000000000000000005 /* ExtractorRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractorRegistry.swift; sourceTree = "<group>"; };
+		300000000000000000000006 /* FilenameSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameSanitizer.swift; sourceTree = "<group>"; };
+		300000000000000000000007 /* DownloadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadService.swift; sourceTree = "<group>"; };
+		300000000000000000000008 /* YTDLPPluginEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPPluginEntry.swift; sourceTree = "<group>"; };
+		300000000000000000000009 /* YTDLPModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPModule.swift; sourceTree = "<group>"; };
+		30000000000000000000000A /* YTDLPHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPHomeView.swift; sourceTree = "<group>"; };
+		30000000000000000000000B /* YTDLPSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPSettingsView.swift; sourceTree = "<group>"; };
+		30000000000000000000000C /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		30000000000000000000000D /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		30000000000000000000000E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		300000000000000000000010 /* GnoixPluginKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GnoixPluginKit.framework; path = "$(GNOIX_PATH)/GnoixPluginKit.framework"; sourceTree = SOURCE_ROOT; };
+		300000000000000000000011 /* GnoixPlugin-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GnoixPlugin-Info.plist"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		100000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20000000000000000000000D /* GnoixPluginKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		100000000000000000000006 = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000007 /* Sources */,
+				10000000000000000000000A /* Resources */,
+				10000000000000000000000B /* Frameworks */,
+				10000000000000000000000C /* Products */,
+				300000000000000000000011 /* GnoixPlugin-Info.plist */,
+			);
+			sourceTree = "<group>";
+		};
+		100000000000000000000007 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				100000000000000000000008 /* YTDLPCore */,
+				100000000000000000000009 /* YTDLPPlugin */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		100000000000000000000008 /* YTDLPCore */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000001 /* Models.swift */,
+				300000000000000000000002 /* FormatSelector.swift */,
+				300000000000000000000003 /* YouTubeExtractor.swift */,
+				300000000000000000000004 /* GenericExtractor.swift */,
+				300000000000000000000005 /* ExtractorRegistry.swift */,
+				300000000000000000000006 /* FilenameSanitizer.swift */,
+				300000000000000000000007 /* DownloadService.swift */,
+			);
+			path = YTDLPCore;
+			sourceTree = "<group>";
+		};
+		100000000000000000000009 /* YTDLPPlugin */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000008 /* YTDLPPluginEntry.swift */,
+				300000000000000000000009 /* YTDLPModule.swift */,
+				30000000000000000000000A /* YTDLPHomeView.swift */,
+				30000000000000000000000B /* YTDLPSettingsView.swift */,
+				30000000000000000000000C /* Localization.swift */,
+			);
+			path = YTDLPPlugin;
+			sourceTree = "<group>";
+		};
+		10000000000000000000000A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				30000000000000000000000F /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		10000000000000000000000B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000010 /* GnoixPluginKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		10000000000000000000000C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				10000000000000000000000D /* YTDLPPlugin.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		100000000000000000000002 /* YTDLPPlugin */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 100000000000000000000011 /* Build configuration list for PBXNativeTarget "YTDLPPlugin" */;
+			buildPhases = (
+				100000000000000000000003 /* Sources */,
+				100000000000000000000004 /* Frameworks */,
+				100000000000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YTDLPPlugin;
+			productName = YTDLPPlugin;
+			productReference = 10000000000000000000000D /* YTDLPPlugin.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		100000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					100000000000000000000002 /* YTDLPPlugin */ = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 100000000000000000000010 /* Build configuration list for PBXProject "YTDLPPlugin" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh-Hans;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				zh-Hans,
+				Base,
+			);
+			mainGroup = 100000000000000000000006;
+			productRefGroup = 10000000000000000000000C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				100000000000000000000002 /* YTDLPPlugin */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		100000000000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20000000000000000000000E /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		100000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				200000000000000000000001 /* Models.swift in Sources */,
+				200000000000000000000002 /* FormatSelector.swift in Sources */,
+				200000000000000000000003 /* YouTubeExtractor.swift in Sources */,
+				200000000000000000000004 /* GenericExtractor.swift in Sources */,
+				200000000000000000000005 /* ExtractorRegistry.swift in Sources */,
+				200000000000000000000006 /* FilenameSanitizer.swift in Sources */,
+				200000000000000000000007 /* DownloadService.swift in Sources */,
+				200000000000000000000008 /* YTDLPPluginEntry.swift in Sources */,
+				200000000000000000000009 /* YTDLPModule.swift in Sources */,
+				20000000000000000000000A /* YTDLPHomeView.swift in Sources */,
+				20000000000000000000000B /* YTDLPSettingsView.swift in Sources */,
+				20000000000000000000000C /* Localization.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		30000000000000000000000F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				30000000000000000000000D /* zh-Hans */,
+				30000000000000000000000E /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		100000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				// Directory containing a built GnoixPluginKit.framework.
+				// Override on the command line: GNOIX_PATH=/path/to/dir
+				GNOIX_PATH = "$(SRCROOT)/../Gnoix";
+				MARKETING_VERSION = 0.1.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		100000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				// Directory containing a built GnoixPluginKit.framework.
+				// Override on the command line: GNOIX_PATH=/path/to/dir
+				GNOIX_PATH = "$(SRCROOT)/../Gnoix";
+				MARKETING_VERSION = 0.1.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		100000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(GNOIX_PATH)",
+				);
+				INFOPLIST_FILE = "GnoixPlugin-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_dylib;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gnoix.plugin.ytdlp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		100000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(GNOIX_PATH)",
+				);
+				INFOPLIST_FILE = "GnoixPlugin-Info.plist";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = mh_dylib;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gnoix.plugin.ytdlp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		100000000000000000000010 /* Build configuration list for PBXProject "YTDLPPlugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				100000000000000000000012 /* Debug */,
+				100000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		100000000000000000000011 /* Build configuration list for PBXNativeTarget "YTDLPPlugin" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				100000000000000000000014 /* Debug */,
+				100000000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 100000000000000000000001 /* Project object */;
+}
