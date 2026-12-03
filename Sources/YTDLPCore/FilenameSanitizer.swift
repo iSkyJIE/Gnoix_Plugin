@@ -38,7 +38,13 @@ public enum FilenameSanitizer {
                 .trimmingCharacters(in: CharacterSet(charactersIn: ". "))
         }
 
-        return result.isEmpty ? "video" : result
+        // A name made only of illegal characters (e.g. "///") collapses
+        // to "_" — treat that as empty, like an empty name.
+        if result.isEmpty || result.trimmingCharacters(in: CharacterSet(charactersIn: "_")).isEmpty {
+            return "video"
+        }
+
+        return result
     }
 
     /// `%(title)s-%(id)s.%(ext)s` for a resolved video + chosen format.
