@@ -158,7 +158,11 @@ jobs:
           # (explicit derived-data path, see the step above).
           KIT_DIR="$PWD/GnoixDerivedData/Build/Products/Release-iphoneos"
           echo "GnoixPluginKit.framework in: $KIT_DIR"
-          GNOIX_PATH="$KIT_DIR" ./scripts/package-plugin.sh
+          # NOTE: call via `bash` on purpose — the script lost its +x bit
+          # when the repo was created through the GitHub web editor, and
+          # `./scripts/package-plugin.sh` fails with "Permission denied"
+          # (run #34). `bash` does not need the executable bit.
+          GNOIX_PATH="$KIT_DIR" bash scripts/package-plugin.sh
       - name: Upload .gnoixplugin
         uses: actions/upload-artifact@v4
         with:
