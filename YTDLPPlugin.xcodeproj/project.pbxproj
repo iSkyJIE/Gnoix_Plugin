@@ -14,6 +14,7 @@
 		200000000000000000000005 /* ExtractorRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000005 /* ExtractorRegistry.swift */; };
 		200000000000000000000006 /* FilenameSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000006 /* FilenameSanitizer.swift */; };
 		200000000000000000000007 /* DownloadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000007 /* DownloadService.swift */; };
+		20000000000000000000000F /* URLSession+Compat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000012 /* URLSession+Compat.swift */; };
 		200000000000000000000008 /* YTDLPPluginEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000008 /* YTDLPPluginEntry.swift */; };
 		200000000000000000000009 /* YTDLPModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300000000000000000000009 /* YTDLPModule.swift */; };
 		20000000000000000000000A /* YTDLPHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30000000000000000000000A /* YTDLPHomeView.swift */; };
@@ -32,6 +33,7 @@
 		300000000000000000000005 /* ExtractorRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractorRegistry.swift; sourceTree = "<group>"; };
 		300000000000000000000006 /* FilenameSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameSanitizer.swift; sourceTree = "<group>"; };
 		300000000000000000000007 /* DownloadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadService.swift; sourceTree = "<group>"; };
+		300000000000000000000012 /* URLSession+Compat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URLSession+Compat.swift"; sourceTree = "<group>"; };
 		300000000000000000000008 /* YTDLPPluginEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPPluginEntry.swift; sourceTree = "<group>"; };
 		300000000000000000000009 /* YTDLPModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPModule.swift; sourceTree = "<group>"; };
 		30000000000000000000000A /* YTDLPHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTDLPHomeView.swift; sourceTree = "<group>"; };
@@ -85,6 +87,7 @@
 				300000000000000000000005 /* ExtractorRegistry.swift */,
 				300000000000000000000006 /* FilenameSanitizer.swift */,
 				300000000000000000000007 /* DownloadService.swift */,
+				300000000000000000000012 /* URLSession+Compat.swift */,
 			);
 			path = YTDLPCore;
 			sourceTree = "<group>";
@@ -201,6 +204,7 @@
 				200000000000000000000005 /* ExtractorRegistry.swift in Sources */,
 				200000000000000000000006 /* FilenameSanitizer.swift in Sources */,
 				200000000000000000000007 /* DownloadService.swift in Sources */,
+				20000000000000000000000F /* URLSession+Compat.swift in Sources */,
 				200000000000000000000008 /* YTDLPPluginEntry.swift in Sources */,
 				200000000000000000000009 /* YTDLPModule.swift in Sources */,
 				20000000000000000000000A /* YTDLPHomeView.swift in Sources */,
