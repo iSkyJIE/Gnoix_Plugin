@@ -8,8 +8,11 @@ on:
 
 jobs:
   # Pure-Swift core: runs on Linux, no Xcode, no host.
+  # NOTE: runs-on is pinned to ubuntu-24.04 on purpose. ubuntu-latest is
+  # now 26.04 and swift-actions/setup-swift@v2 fails there with
+  # 'Version "26.04" of Ubuntu is not supported' (run #25, 2026-12-03).
   core-linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: swift-actions/setup-swift@v2
@@ -34,17 +37,27 @@ jobs:
         run: |
           # The host project has a GnoixPluginKit target but no shared scheme
           # for it (only the Gnoix scheme is shared), so build by target.
+          # NOTE: do NOT add -derivedDataPath here: xcodebuild requires
+          # -scheme (or -testProductsPath / -xctestrun) when -derivedDataPath
+          # is given, and there is no shared scheme for this target
+          # (run #25 failed with exit code 64 on exactly that). Without it,
+          # xcodebuild uses its default DerivedData location.
           xcodebuild -project Gnoix/Gnoix.xcodeproj -target GnoixPluginKit \
             -configuration Release -destination "generic/platform=iOS" \
-            -derivedDataPath "$PWD/GnoixDerivedData" \
             CODE_SIGNING_ALLOWED=NO build
-          find "$PWD/GnoixDerivedData" -name "GnoixPluginKit.framework" -type d
+          KIT_FRAMEWORK="$(find "$HOME/Library/Developer/Xcode/DerivedData" -name "GnoixPluginKit.framework" -type d | head -n 1)"
+          if [ -z "$KIT_FRAMEWORK" ]; then
+            echo "error: GnoixPluginKit.framework not found in default DerivedData" >&2
+            exit 1
+          fi
+          echo "GnoixPluginKit.framework at: $KIT_FRAMEWORK"
       - name: Package plugin
         env:
           GNOIX_PATH: ${{ github.workspace }}/Gnoix
         run: |
-          # Point the framework search at the built PluginKit framework.
-          KIT_DIR="$(find "$PWD/GnoixDerivedData" -name 'GnoixPluginKit.framework' -type d | head -n 1 | xargs dirname)"
+          # Point the framework search at the built PluginKit framework
+          # (default DerivedData location, see the step above).
+          KIT_DIR="$(find "$HOME/Library/Developer/Xcode/DerivedData" -name 'GnoixPluginKit.framework' -type d | head -n 1 | xargs dirname)"
           echo "GnoixPluginKit.framework in: $KIT_DIR"
           GNOIX_PATH="$KIT_DIR" ./scripts/package-plugin.sh
       - name: Upload .gnoixplugin
