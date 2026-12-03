@@ -1,0 +1,16 @@
+# Xcode / build products
+build/
+DerivedData/
+*.xcuserdata/
+*.xcuserstate
+
+# Packaged plugin output
+*.gnoixplugin/
+*.gnoixplugin.zip
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
