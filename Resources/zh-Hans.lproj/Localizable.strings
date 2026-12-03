@@ -1,0 +1,46 @@
+/* YTDLPPlugin — 简体中文（基础语言） */
+/* 键为语义标识；英文见 en.lproj/Localizable.strings。语言跟随系统/宿主设置，见 Localization.swift。 */
+
+"plugin.title" = "YT-DLP";
+
+"home.urlPlaceholder" = "粘贴视频链接…";
+"home.paste" = "粘贴";
+"home.resolve" = "解析";
+"home.resolving" = "解析中…";
+"home.hint" = "支持 YouTube 与通用网页视频链接";
+"home.history" = "历史记录";
+"home.emptyHistory" = "暂无历史记录";
+"home.clearHistory" = "清空历史";
+"home.downloadBest" = "下载最佳画质";
+"home.downloadSelected" = "下载所选格式";
+"home.play" = "播放";
+"home.formats" = "可用格式";
+"home.cipheredNote" = "部分格式因签名加密不可用";
+"home.downloading" = "下载中…";
+"home.downloaded" = "已保存到下载目录";
+"home.audioOnly" = "仅音频";
+"home.videoOnly" = "仅视频";
+"home.combined" = "音画合并";
+"home.sizeUnknown" = "大小未知";
+
+"home.error.invalidURL" = "链接无效";
+"home.error.network" = "网络错误，请检查连接";
+"home.error.noFormats" = "未找到可下载的格式";
+"home.error.cipheredOnly" = "该视频的所有格式均被签名加密，暂不支持";
+"home.error.resolveFailed" = "解析失败";
+"home.error.unsupported" = "暂不支持该网站";
+
+"settings.title" = "YT-DLP 设置";
+"settings.format" = "格式偏好";
+"settings.format.best" = "最佳合并格式";
+"settings.format.bestVideoAudio" = "最佳视频 + 最佳音频";
+"settings.format.audioOnly" = "仅音频";
+"settings.maxHeight" = "最高画质";
+"settings.maxHeight.unlimited" = "不限";
+"settings.storage" = "存储";
+"settings.cacheUsage" = "缓存占用";
+"settings.clearCache" = "清理缓存";
+"settings.cacheCleared" = "缓存已清理";
+"settings.about" = "关于";
+"settings.aboutText" = "本插件是 yt-dlp 核心概念的 Swift 原生移植，并非完整移植：仅支持 YouTube 与通用网页，不支持登录、签名解密与转码。详见 README 与 docs/YTDLP-MAPPING.md。";
+"settings.version" = "版本";
