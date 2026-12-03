@@ -1,5 +1,9 @@
 import Foundation
 
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
 // MARK: - Extractor registry
 //
 // Swift port of yt-dlp's extractor selection (`YoutubeDL.get_info_extractor`
