@@ -1,5 +1,4 @@
 import SwiftUI
-import YTDLPCore
 import GnoixPluginKit
 
 // MARK: - Settings view
