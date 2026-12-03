@@ -77,7 +77,7 @@ public struct GenericExtractor: VideoExtractor {
         )
         let (data, response): (Data, URLResponse)
         do {
-            (data, response) = try await session.data(for: request)
+            (data, response) = try await session.fetchData(for: request)
         } catch {
             throw ExtractorError.networkFailure(error.localizedDescription)
         }
