@@ -1,6 +1,5 @@
 import SwiftUI
 import UIKit
-import YTDLPCore
 import GnoixPluginKit
 
 // MARK: - Home view
