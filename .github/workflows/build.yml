@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # Pure-Swift core: runs on Linux, no Xcode, no host.
+  core-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with:
+          swift-version: "5.10"
+      - run: swift build
+      - run: swift test
+
+  # Full plugin framework: needs macOS + Xcode + the Gnoix host checkout
+  # for GnoixPluginKit. The plugin is NOT signed here (CODE_SIGNING_ALLOWED=NO);
+  # the Gnoix host re-signs external plugins with its own certificate on load.
+  plugin-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out Gnoix host (for GnoixPluginKit)
+        uses: actions/checkout@v4
+        with:
+          repository: iSkyJIE/Gnoix
+          path: Gnoix
+      - name: Build GnoixPluginKit.framework
+        run: |
+          # The host project has a GnoixPluginKit target but no shared scheme
+          # for it (only the Gnoix scheme is shared), so build by target.
+          xcodebuild -project Gnoix/Gnoix.xcodeproj -target GnoixPluginKit \
+            -configuration Release -destination "generic/platform=iOS" \
+            -derivedDataPath "$PWD/GnoixDerivedData" \
+            CODE_SIGNING_ALLOWED=NO build
+          find "$PWD/GnoixDerivedData" -name "GnoixPluginKit.framework" -type d
+      - name: Package plugin
+        env:
+          GNOIX_PATH: ${{ github.workspace }}/Gnoix
+        run: |
+          # Point the framework search at the built PluginKit framework.
+          KIT_DIR="$(find "$PWD/GnoixDerivedData" -name 'GnoixPluginKit.framework' -type d | head -n 1 | xargs dirname)"
+          echo "GnoixPluginKit.framework in: $KIT_DIR"
+          GNOIX_PATH="$KIT_DIR" ./scripts/package-plugin.sh
+      - name: Upload .gnoixplugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: YTDLPPlugin-gnoixplugin
+          path: build/*.gnoixplugin.zip
+          retention-days: 14
