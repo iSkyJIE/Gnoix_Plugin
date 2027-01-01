@@ -1,0 +1,40 @@
+{
+  "name": "iSkyJIE 插件源",
+  "updatedAt": "2027-01-01T22:32:52+08:00",
+  "plugins": [
+    {
+      "id": "aloha",
+      "name": "Aloha",
+      "author": "iSkyJIE",
+      "category": "music",
+      "iconSymbol": "music.note",
+      "details": "Aloha：粘贴任意公开 YouTube 或 Spotify 播放列表链接直接播，也可以搜 QQ 音乐、网易云音乐、酷我、咪咕与 YouTube，导入 LX 音源与本地音乐。Aloha Music: paste any public YouTube or Spotify playlist link and play it, or search QQ Music, NetEase Cloud Music, Kuwo, Migu and YouTube.",
+      "filename": "Aloha-2.27.0101.gnoixplugin.zip",
+      "version": "2.27.0101",
+      "apiVersion": 1,
+      "entryClass": "AlohaPluginEntry",
+      "fileSize": 13349081,
+      "sha256": "4247f71027168e73303f8ba08fad4846854677d063ceeb82af32dacbad62bf74",
+      "downloadURL": "https://github.com/iSkyJIE/AlohaMusic/releases/download/v2.27.0101/Aloha-2.27.0101.gnoixplugin.zip",
+      "updatedAt": "2026-12-31T16:09:35+08:00",
+      "changelog": "2.27.0101：正式版。沉浸播放界面与节日场景、横屏播放与 iPhone Duo 适配、来源与账号及网盘与服务器、桌面小组件，汇总 1.26.1222 之后的全部开发成果。"
+    },
+    {
+      "id": "magicdd",
+      "name": "魔力",
+      "author": "iSkyJIE",
+      "category": "utility",
+      "iconSymbol": "arrow.down.circle.fill",
+      "details": "魔力（MagicDD）Gnoix 插件：解析 TikTok、YouTube、Instagram 等 18 个平台的媒体链接并下载。A Gnoix plugin powered by the MagicDD scraper engine: resolve media links from 18 platforms including TikTok, YouTube and Instagram, and download them.",
+      "filename": "MagicDD.zip",
+      "version": "4.10.0.196",
+      "apiVersion": 1,
+      "entryClass": "MagicDDPluginEntry",
+      "fileSize": 2136282,
+      "sha256": "7c4c4bad6b6f828820db59cc783bafda82e3545b68e4643b49b0cce11efaa292",
+      "downloadURL": "https://github.com/iSkyJIE/MagicDD_Plugin/releases/download/v4.10.0.196/MagicDD.zip",
+      "updatedAt": "2026-12-25T06:57:46+08:00",
+      "changelog": "4.10.0.196：跟进上游 Mori 4.10.0 正式版，解析引擎与网页应用更新；保留魔力去品牌、iPhone Duo 安全区适配、液态玻璃经典导航栏与跟随系统主题。"
+    }
+  ]
+}
