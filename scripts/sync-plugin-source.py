@@ -9,8 +9,9 @@ Format follows the official Gnoix plugin source
 "downloadURL", "updatedAt", "changelog", ... } ] }
 
 Only each repo's Latest release is used, so test builds never enter
-the source. All plugins from the official Gnoix source are merged in
-verbatim after Aloha and MagicDD. Every package is downloaded and checked: SHA-256 against
+the source. All plugins from the official Gnoix source, the Alxa Store source and
+牛哥的插件源 are merged in verbatim after Aloha and MagicDD (first
+source wins on duplicate ids). Every package is downloaded and checked: SHA-256 against
 the release asset digest, and the manifest.json inside the package
 (id / version / entryClass / apiVersion) against the release tag.
 The file is rewritten only when an entry actually changes.
@@ -30,7 +31,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.json"
 TZ8 = timezone(timedelta(hours=8))
-OFFICIAL_INDEX = "https://update.gnoix.com/plugins/index.json"
+EXTERNAL_SOURCES = [
+    "https://update.gnoix.com/plugins/index.json",  # official Gnoix source
+    "https://alxa-plugin.pages.dev/index.json",  # Alxa Store source
+    "https://raw.githubusercontent.com/dlyuanfen/github-store-ios/main/index.json",  # 牛哥的插件源
+]
 
 PLUGINS = [
     {
@@ -127,20 +132,24 @@ def build_entry(cfg, previous):
     }
 
 
-def official_entries(own_ids):
-    index = json.loads(fetch(OFFICIAL_INDEX))
+def external_entries(seen_ids):
     entries = []
-    for entry in index.get("plugins", []):
-        if entry.get("id") in own_ids:
-            continue
-        sha = entry.get("sha256", "")
-        if len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha.lower()):
-            raise SystemExit(f"official source: bad sha256 for {entry.get('id')}")
-        if not entry.get("downloadURL", "").startswith("https://"):
-            raise SystemExit(f"official source: non-HTTPS downloadURL for {entry.get('id')}")
-        entries.append(entry)
-    if not entries:
-        raise SystemExit("official source: no plugins found")
+    for url in EXTERNAL_SOURCES:
+        index = json.loads(fetch(url))
+        found = 0
+        for entry in index.get("plugins", []):
+            if entry.get("id") in seen_ids:
+                continue
+            sha = entry.get("sha256", "")
+            if len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha.lower()):
+                raise SystemExit(f"{url}: bad sha256 for {entry.get('id')}")
+            if not entry.get("downloadURL", "").startswith("https://"):
+                raise SystemExit(f"{url}: non-HTTPS downloadURL for {entry.get('id')}")
+            seen_ids.add(entry["id"])
+            entries.append(entry)
+            found += 1
+        if not found:
+            raise SystemExit(f"{url}: no plugins found")
     return entries
 
 
@@ -153,7 +162,7 @@ def main():
         old = {}
 
     plugins = [build_entry(cfg, previous.get(cfg["id"])) for cfg in PLUGINS]
-    plugins += official_entries({p["id"] for p in plugins})
+    plugins += external_entries({p["id"] for p in plugins})
     if old.get("plugins") == plugins:
         print("index.json unchanged")
         return
