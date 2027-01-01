@@ -1,6 +1,6 @@
 {
   "name": "iSkyJIE 插件源",
-  "updatedAt": "2027-01-01T22:32:52+08:00",
+  "updatedAt": "2027-01-01T22:37:48+08:00",
   "plugins": [
     {
       "id": "aloha",
@@ -35,6 +35,124 @@
       "downloadURL": "https://github.com/iSkyJIE/MagicDD_Plugin/releases/download/v4.10.0.196/MagicDD.zip",
       "updatedAt": "2026-12-25T06:57:46+08:00",
       "changelog": "4.10.0.196：跟进上游 Mori 4.10.0 正式版，解析引擎与网页应用更新；保留魔力去品牌、iPhone Duo 安全区适配、液态玻璃经典导航栏与跟随系统主题。"
+    },
+    {
+      "id": "novel",
+      "name": "小说",
+      "filename": "NovelPlugin.gnoixplugin",
+      "version": "1.3.49",
+      "apiVersion": 1,
+      "entryClass": "GnoixNovelPlugin",
+      "fileSize": 3611608,
+      "sha256": "59d948579b62c28794d826fa14f8d43a1eef993435fff6ee9e10e39b0216c266",
+      "downloadURL": "https://update.gnoix.com/plugins/NovelPlugin.gnoixplugin",
+      "updatedAt": "2026-12-27T00:17:34.762600+08:00",
+      "changelog": "1.3.49：新增离线章节缓存下载与目录缓存标记、书架追更检查更新/分组/置顶/排序与单行分类栏、内置10款免费开源字体商店（含真实字形预览与多镜像下载，修复字体切换）、TTS自定义定时关闭、自动阅读防遮挡、书内全文搜索、选中正文一键添加净化规则及漫画双指缩放优化"
+    },
+    {
+      "id": "music",
+      "name": "音乐",
+      "filename": "MusicPlugin.gnoixplugin",
+      "version": "1.3.84",
+      "apiVersion": 1,
+      "entryClass": "GnoixMusicPlugin",
+      "fileSize": 1033131,
+      "sha256": "c4ef22a69e677b7cab74debadf2b64e49890472492e22b4c23290818be9568e5",
+      "downloadURL": "https://update.gnoix.com/plugins/MusicPlugin.gnoixplugin",
+      "updatedAt": "2027-01-01T22:34:06.250732+08:00",
+      "changelog": "大屏主页布局改为参考 Gnoix 设置页的同页双列卡片流：移除侧边栏，恢复顶部分段/搜索/音源入口；发现页左列轮播、右列官方榜单与热门歌单，下方每日精选为双列歌曲列表继续滚动"
+    },
+    {
+      "id": "appstore",
+      "name": "商店降级",
+      "filename": "AppStorePlugin.gnoixplugin",
+      "version": "1.3.53",
+      "apiVersion": 1,
+      "entryClass": "GnoixAppStorePlugin",
+      "fileSize": 1734441,
+      "sha256": "e2c87ed9b71e9c4aa91e5050d6748ac9bff6405206af9498d8884477a9237720",
+      "downloadURL": "https://update.gnoix.com/plugins/AppStorePlugin.gnoixplugin",
+      "updatedAt": "2027-01-01T21:11:12.978512+08:00",
+      "changelog": "修复 TestFlight 列表显示 0 个应用：按 iOS 源码改为递归解析 resolvedAppDetails 等目录结构，正确识别已加入的测试应用"
+    },
+    {
+      "id": "yingmu",
+      "name": "影幕",
+      "filename": "YingMuPlugin.gnoixplugin",
+      "version": "1.11.62",
+      "apiVersion": 1,
+      "entryClass": "GnoixYingMuPlugin",
+      "fileSize": 2724062,
+      "sha256": "14bd0ff910770b9d25c2ff107f6e79cdce267aba15882108e605a7133388d43d",
+      "downloadURL": "https://update.gnoix.com/plugins/YingMuPlugin.gnoixplugin",
+      "updatedAt": "2027-01-01T21:23:58.266952+08:00",
+      "changelog": "1.11.62：无线路跨源搜索改为两阶段——先只搜索列表快速展示候选，点选后再加载该源线路；预加载缓存按源身份+线路名隔离并修正猫源预加载 flag；兼容旧历史 sourceApi；单次超时冷却调整为 5 分钟"
+    },
+    {
+      "id": "reloc",
+      "name": "虚拟定位",
+      "filename": "RelocPlugin.gnoixplugin",
+      "version": "1.3.35",
+      "apiVersion": 1,
+      "entryClass": "GnoixRelocPlugin",
+      "fileSize": 631399,
+      "sha256": "73d735bf212f72d966a3c1b499f00270f7f56fb93bcc516544396edc3f2e2496",
+      "downloadURL": "https://update.gnoix.com/plugins/RelocPlugin.gnoixplugin",
+      "updatedAt": "2027-01-01T00:28:47.482446+08:00",
+      "changelog": "新增「开发者服务 (DVT)」定位底层，支持与「模拟外设 (MFi)」双底层自由切换：DVT 模式直接复用宿主配对凭证与开发者镜像 (DDI) 自建隧道，免 MFi 凭据即可远距离一步到位；同步优化定位设置面板、状态诊断与手动重建隧道体验（需搭配 Gnoix v1.3.44+ 宿主自动挂载 DDI）。"
+    },
+    {
+      "id": "minimuxer",
+      "name": "旧版系统安装组件 (Minimuxer)",
+      "filename": "MinimuxerPlugin.gnoixplugin",
+      "version": "1.0.1",
+      "apiVersion": 1,
+      "entryClass": "GnoixMinimuxerPlugin",
+      "fileSize": 5682989,
+      "sha256": "9959f7a0597c495983f34a7c0db52fc9386bb9a455ce6c2dbc8250b6ee49bb4d",
+      "downloadURL": "https://update.gnoix.com/plugins/MinimuxerPlugin.gnoixplugin",
+      "updatedAt": "2026-12-29T11:09:28.017446+08:00",
+      "changelog": "瘦身二进制（35.9MB→14.2MB）并隐藏静态库导出符号，修复 iOS 16.7.16 安装重签失败与内存占用过高问题"
+    },
+    {
+      "id": "threeappbypass",
+      "name": "3 App 自动突破",
+      "filename": "ThreeAppBypassPlugin.gnoixplugin",
+      "version": "1.2.8",
+      "apiVersion": 1,
+      "entryClass": "GnoixThreeAppBypassPlugin",
+      "fileSize": 4034996,
+      "sha256": "903e96afad0a52cde758c5d2a25e88405399cfc68050f51d3b2d1281b077d350",
+      "downloadURL": "https://update.gnoix.com/plugins/ThreeAppBypassPlugin.gnoixplugin",
+      "updatedAt": "2027-01-01T08:21:06.245422+08:00",
+      "minIOSVersion": "27.0",
+      "changelog": "1.2.8：基于 1.2.5 稳定内核与 sbx 还原修复，自研零长度 sandbox extension + 对目标 App bundle 申请/consume read-write token 后直接 removexattr 实验（不启用 RemoteCall）；会输出 [沙盒] 轨迹用于判断是否可不依赖特权进程完成 3 App 突破"
+    },
+    {
+      "id": "proxyvpn",
+      "name": "网络代理",
+      "filename": "ProxyVPNPlugin.gnoixplugin",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "entryClass": "GnoixProxyVPNPlugin",
+      "fileSize": 578436,
+      "sha256": "81de684bb6f86ebe259eb826734446892b3d4a6802a9e858c1fbd2493ea1d599",
+      "downloadURL": "https://update.gnoix.com/plugins/ProxyVPNPlugin.gnoixplugin",
+      "updatedAt": "2026-12-28T18:33:05.427186+08:00",
+      "changelog": "1.0.0：网络代理功能从宿主独立拆分，支持 Clash / SingBox 多协议订阅、节点测速、分流规则与内置 VPN 扩展一键联动安装，后续代理功能更新免重签宿主"
+    },
+    {
+      "id": "mcp",
+      "name": "远程调试 (MCP)",
+      "filename": "MCPPlugin.gnoixplugin",
+      "version": "1.0.0",
+      "apiVersion": 1,
+      "entryClass": "GnoixMCPPlugin",
+      "fileSize": 122265,
+      "sha256": "abf270871431a28e1561538e10b70e14373c95a665798090814814bd164d8830",
+      "downloadURL": "https://update.gnoix.com/plugins/MCPPlugin.gnoixplugin",
+      "updatedAt": "2026-12-28T18:33:10.790573+08:00",
+      "changelog": "1.0.0：远程 AI 插件调试服务 (MCP 2024-11-05) 从宿主独立拆分，支持 Claude Desktop / Cursor / Antigravity 远程排查沙盒应用、管理 Dylib 与分析 Mach-O"
     }
   ]
 }
