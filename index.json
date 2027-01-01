@@ -1,6 +1,6 @@
 {
   "name": "iSkyJIE 插件源",
-  "updatedAt": "2027-01-01T22:39:42+08:00",
+  "updatedAt": "2027-01-01T22:42:07+08:00",
   "plugins": [
     {
       "id": "aloha",
@@ -53,14 +53,14 @@
       "id": "music",
       "name": "音乐",
       "filename": "MusicPlugin.gnoixplugin",
-      "version": "1.3.85",
+      "version": "1.3.86",
       "apiVersion": 1,
       "entryClass": "GnoixMusicPlugin",
-      "fileSize": 1048648,
-      "sha256": "0eaf6261ade288251d4b8d7b4570dc10fd2844522cde769156cd092fe7aa2a68",
+      "fileSize": 1047825,
+      "sha256": "24c8715438a2a04ba68c4e95594e1ad4f506b80bf72e064e62ca6b9a05ab0ced",
       "downloadURL": "https://update.gnoix.com/plugins/MusicPlugin.gnoixplugin",
-      "updatedAt": "2027-01-01T22:38:50.899425+08:00",
-      "changelog": "细化大屏双列设计：榜单/歌单/歌曲列表统一放进圆角分组卡片，左列轮播下新增我的红心/最近收听 Bento 快捷卡平衡两列高度，大屏顶部分段栏适当加宽"
+      "updatedAt": "2027-01-01T22:41:32.318168+08:00",
+      "changelog": "优化流畅度：移除播放页背景光晕的全屏 blur、光晕刷新降至8fps并减少为两层；轮播动画由弹簧改为缓动；热门歌单卡片减至16张并削弱阴影与淡入动画，降低大屏滚动和切页掉帧"
     },
     {
       "id": "appstore",
@@ -153,6 +153,62 @@
       "downloadURL": "https://update.gnoix.com/plugins/MCPPlugin.gnoixplugin",
       "updatedAt": "2026-12-28T18:33:10.790573+08:00",
       "changelog": "1.0.0：远程 AI 插件调试服务 (MCP 2024-11-05) 从宿主独立拆分，支持 Claude Desktop / Cursor / Antigravity 远程排查沙盒应用、管理 Dylib 与分析 Mach-O"
+    },
+    {
+      "id": "app.alxa.spike",
+      "name": "Alxa Store",
+      "iconSymbol": "storefront.fill",
+      "filename": "AlxaStore.gnoixplugin",
+      "version": "1.4.93",
+      "apiVersion": 1,
+      "entryClass": "AlxaSpikeEntry",
+      "fileSize": 2350947,
+      "sha256": "605b0af891d0654d3ae09de798ccb827b7876384be81e9c16ca4e75f82085158",
+      "downloadURL": "https://github.com/iLuxb/Alxa-GnoixPlugin/releases/download/plugin-latest/AlxaStore.gnoixplugin",
+      "updatedAt": "2027-01-01T20:50:38+08:00",
+      "changelog": "1.4.93：🎉 元旦快乐，感谢陪伴；优化更新提示弹窗，内容较多时可在框内滚动查看；优化应用版本历史的排版与间距；优化更新日志页的排版与信息层级；改善用户体验与性能；解决一些已知问题"
+    },
+    {
+      "id": "antunes",
+      "name": "imusic",
+      "filename": "imusic.gnoixplugin",
+      "version": "3.0.6",
+      "description": "imusic 音乐app与Gnoix 插件：网易云、QQ、酷狗、汽水、Apple Music 五平台聚合播放\nimusic 音乐app与Gnoix 插件\n聚合音乐客户端：网易云 / QQ / 酷狗 / 汽水 / 波点五平台，Gnoix 插件\n与独立 IPA 同仓发布。当前版本 3.0.6。\n本版新增：DLNA 音频投送（搜索小爱等音箱或手动输入 IP，投送时\n手机静音续播，播放页音频输出里选择）；歌词对应时间开关；板块\n管理实时模拟预览，调整底栏与板块时即时看到效果；听歌时长上报\n状态展示；CarPlay 车机双栏播放页（左封面控制、右滚动歌词）；\n设置页结构整理，底栏与播放控制条相关设置归到一处。修复汽水\n登录验证码乱码、实体底栏进度条圆角等问题，缓存合并管理。\nimusic 底栏保持不变：单播放栏与小房子同排等高、歌词栏下方\n全宽；双播放器底栏继续整个去掉，竖式底栏与实体底栏均不生效\n（与 imusic 底栏几何冲突）。",
+      "apiVersion": 1,
+      "entryClass": "AntunesPluginEntry",
+      "fileSize": 16606188,
+      "sha256": "1e0f7beaf4fd7f53235ec7a6e0c90bde94c9b16135796d7445ee001c9edf7992",
+      "downloadURL": "https://github.com/dlyuanfen/imusic/releases/download/v3.0.6/imusic.gnoixplugin",
+      "updatedAt": "2026-12-30T19:30:19Z",
+      "changelog": "新增 DLNA 音频投送（小爱等音箱搜索/手动 IP，投送时手机静音）、歌词对应时间开关、板块管理实时预览、听歌时长上报状态、CarPlay 双栏播放页、设置页整理与玻璃控制条防误触。修复汽水登录验证码乱码、实体底栏进度条圆角，缓存合并管理。imusic 底栏保持不变：单播放栏与小房子同排等高、歌词栏下方全宽。"
+    },
+    {
+      "id": "banye",
+      "name": "阅读",
+      "filename": "banye.gnoixplugin",
+      "version": "1.6.15",
+      "description": "阅读 Gnoix插件+IPA.\n阅读app与Gnoix 插件\nJSON 书源导入、多源搜索、书架、翻页阅读、离线缓存，另加本地 TXT/EPUB 导入与系统 TTS 听书。界面按书架/发现分段 + 小房子胶囊导航。\n364 个书源，复制下面链接在阅读里导入，链接永久有效、不会过期：\n许可证：GPL-3.0（见 Resources/Licenses），改版同协议开源。",
+      "apiVersion": 1,
+      "entryClass": "BanyePluginEntry",
+      "fileSize": 5103463,
+      "sha256": "9f8e285fa5855a04570cc4119c35d1840516ba1c6fb8c6d4481da68f3bb7f046",
+      "downloadURL": "https://github.com/dlyuanfen/yuedu/releases/download/v1.6.15/banye.gnoixplugin",
+      "updatedAt": "2026-12-31T16:58:21Z",
+      "changelog": "新增功能：\n- 听书语速改为滑杆连续调节（0.5~2.5 倍），播放中拖动立即生效。\n- 搜索结果显示最新章节与更新时间（书源提供更新时间时）。\n- 听书高亮跟随：正在朗读的句子在正文中以橙色底纹标示，随播放推进。\n- 换源保留阅读进度：切换书源后按原章内位置比例继续阅读，不再回到章首。\n- 页眉页脚自定义：看书设置的「页眉页脚」中，页眉与页脚左/中/右六处可分别选择无、书名、章节名、时间、电量、电量+时间、阅读进度、页码或页码+进度。\n- 间距细调：看书设置的「排版」新增字间距、段间距与首行缩进滑杆，与字号、行距、边距一起即时生效并参与分页。\n\n问题修复：\n- 换源（手动与自动）后阅读位置重置到章节开头的问题已修复。"
+    },
+    {
+      "id": "hongguo",
+      "name": "红果",
+      "filename": "hongguo.gnoixplugin",
+      "version": "1.3.3",
+      "description": "红果短剧app与Gnoix 插件：短剧播放、追剧、收藏与离线缓存.\n红果短剧客户端，Gnoix 插件与独立 IPA 同仓发布，当前版本 1.3.3。\n下载 hongguo.gnoixplugin 导入 Gnoix 即可。更新在 Gnoix 插件管理里\n完成（manifest 的 updateURL 指向本仓库 raw update.json），\n更新走本仓库通道。\n同一 Release 另有独立版 hongguo.ipa（bundle\ncom.dlyuanfen.hongguo，与插件同版本同 UI、小房子导航保留，\n无签名需自行签名安装；数据在 App 自己沙盒，与插件互不相通）。\nIPA 更新通道为本仓库 raw update-ipa.json。",
+      "apiVersion": 1,
+      "entryClass": "HongguoPluginEntry",
+      "fileSize": 6751490,
+      "sha256": "777edaa7edb164ba93d570b5b53d78688007d45039a2fa8b4ee075c8def9913b",
+      "downloadURL": "https://github.com/dlyuanfen/hongguo/releases/download/v1.3.3/hongguo.gnoixplugin",
+      "updatedAt": "2027-01-01T03:27:00Z",
+      "changelog": "新增功能：应用图标修正，独立版图标为橙底白色播放键，播放三角顶点干净圆角。问题修复：修复图标播放三角三个顶点出现白色圆点的问题；修正独立版内部构建号未随版本更新的问题。保留选集已看灰色/未看橙色与自动定位、追剧更新提醒、追更日历、继续观看剩余集数、播放失败自动换线路、无底栏、继续胶囊与小房子、界面固定浅色、弹幕、画中画续播、iPad 布局。"
     }
   ]
 }
