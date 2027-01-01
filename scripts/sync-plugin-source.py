@@ -121,7 +121,9 @@ def build_entry(cfg, previous):
         "author": manifest.get("author", "iSkyJIE"),
         "category": cfg["category"],
         "iconSymbol": cfg["iconSymbol"],
-        "details": manifest.get("details", ""),
+        # Prefix the summary with the source label: the store list shows
+        # the summary instead of author/size/source when one exists.
+        "details": ("iSkyJIE · " + manifest["details"]) if manifest.get("details") else "",
         "filename": asset["name"],
         "version": version,
         "apiVersion": manifest["apiVersion"],
@@ -166,6 +168,9 @@ def external_entries(seen_ids):
             for key, value in ENRICH.get(entry["id"], {}).items():
                 entry.setdefault(key, value)
             entry["author"] = source_label
+            summary = entry.get("details") or entry.get("description") or entry.get("summary")
+            if summary and not summary.startswith(source_label):
+                entry["details"] = f"{source_label} · {summary}"
             entries.append(entry)
             found += 1
         if not found:
