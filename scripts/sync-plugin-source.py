@@ -31,10 +31,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.json"
 TZ8 = timezone(timedelta(hours=8))
+# (url, original-source label). The label goes into each entry's author
+# field so merged plugins are credited to their original source, not us.
 EXTERNAL_SOURCES = [
-    "https://update.gnoix.com/plugins/index.json",  # official Gnoix source
-    "https://alxa-plugin.pages.dev/index.json",  # Alxa Store source
-    "https://raw.githubusercontent.com/dlyuanfen/github-store-ios/main/index.json",  # 牛哥的插件源
+    ("https://update.gnoix.com/plugins/index.json", "Gnoix 官方源"),
+    ("https://alxa-plugin.pages.dev/index.json", "Alxa Store 源"),
+    ("https://raw.githubusercontent.com/dlyuanfen/github-store-ios/main/index.json", "牛哥插件源"),
 ]
 
 PLUGINS = [
@@ -140,16 +142,16 @@ ENRICH = {
     "music": {"category": "music"},
     "yingmu": {"category": "media"},
     "minimuxer": {"category": "runtime"},
-    "app.alxa.spike": {"category": "utility", "author": "iLuxb"},
-    "antunes": {"category": "music", "iconSymbol": "music.note", "author": "牛哥 (dlyuanfen)"},
-    "banye": {"category": "reading", "iconSymbol": "book.fill", "author": "牛哥 (dlyuanfen)"},
-    "hongguo": {"category": "media", "iconSymbol": "film.stack.fill", "author": "牛哥 (dlyuanfen)"},
+    "app.alxa.spike": {"category": "utility"},
+    "antunes": {"category": "music", "iconSymbol": "music.note"},
+    "banye": {"category": "reading", "iconSymbol": "book.fill"},
+    "hongguo": {"category": "media", "iconSymbol": "film.stack.fill"},
 }
 
 
 def external_entries(seen_ids):
     entries = []
-    for url in EXTERNAL_SOURCES:
+    for url, source_label in EXTERNAL_SOURCES:
         index = json.loads(fetch(url))
         found = 0
         for entry in index.get("plugins", []):
@@ -163,6 +165,7 @@ def external_entries(seen_ids):
             seen_ids.add(entry["id"])
             for key, value in ENRICH.get(entry["id"], {}).items():
                 entry.setdefault(key, value)
+            entry["author"] = source_label
             entries.append(entry)
             found += 1
         if not found:
