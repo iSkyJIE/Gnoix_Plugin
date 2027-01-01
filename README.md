@@ -14,7 +14,7 @@
 ## 插件源 / Plugin source
 
 本仓库同时是 iSkyJIE 的 Gnoix 插件源，收录 **Aloha**、**魔力（MagicDD）**
-的正式版，以及 Gnoix 官方源的全部插件。在 Gnoix 插件源里订阅下面的地址
+的正式版，以及 Gnoix 官方源、Alxa Store 源与牛哥插件源的全部插件。在 Gnoix 插件源里订阅下面的地址
 即可安装与更新：
 
 ```
@@ -23,7 +23,7 @@ https://raw.githubusercontent.com/iSkyJIE/Gnoix_Plugin/main/index.json
 
 索引格式与官方源一致；`scripts/sync-plugin-source.py` 每天自动跟随两个
 插件仓库的 Latest 正式版（校验 SHA-256 与包内 manifest）并合并官方源
-全部插件更新索引，测试版不进源。
+、Alxa Store 源与牛哥插件源全部插件更新索引，测试版不进源。
 
 ---
 
