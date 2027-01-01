@@ -132,6 +132,21 @@ def build_entry(cfg, previous):
     }
 
 
+# External entries often omit category/author/iconSymbol; without a
+# category the host files them under 工具 (utility), so e.g. 红果 would
+# not show in the 影音 tab. Fill those display fields in by id.
+ENRICH = {
+    "novel": {"category": "reading"},
+    "music": {"category": "music"},
+    "yingmu": {"category": "media"},
+    "minimuxer": {"category": "runtime"},
+    "app.alxa.spike": {"category": "utility", "author": "iLuxb"},
+    "antunes": {"category": "music", "iconSymbol": "music.note", "author": "牛哥 (dlyuanfen)"},
+    "banye": {"category": "reading", "iconSymbol": "book.fill", "author": "牛哥 (dlyuanfen)"},
+    "hongguo": {"category": "media", "iconSymbol": "film.stack.fill", "author": "牛哥 (dlyuanfen)"},
+}
+
+
 def external_entries(seen_ids):
     entries = []
     for url in EXTERNAL_SOURCES:
@@ -146,6 +161,8 @@ def external_entries(seen_ids):
             if not entry.get("downloadURL", "").startswith("https://"):
                 raise SystemExit(f"{url}: non-HTTPS downloadURL for {entry.get('id')}")
             seen_ids.add(entry["id"])
+            for key, value in ENRICH.get(entry["id"], {}).items():
+                entry.setdefault(key, value)
             entries.append(entry)
             found += 1
         if not found:
