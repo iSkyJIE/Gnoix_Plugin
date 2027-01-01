@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Regenerate index.json (Gnoix plugin source) from the latest formal
+GitHub Releases of Aloha and MagicDD.
+
+Format follows the official Gnoix plugin source
+(https://update.gnoix.com/plugins/index.json):
+{ "name", "updatedAt", "plugins": [ { "id", "name", "filename",
+"version", "apiVersion", "entryClass", "fileSize", "sha256",
+"downloadURL", "updatedAt", "changelog", ... } ] }
+
+Only each repo's Latest release is used, so test builds never enter
+the source. Every package is downloaded and checked: SHA-256 against
+the release asset digest, and the manifest.json inside the package
+(id / version / entryClass / apiVersion) against the release tag.
+The file is rewritten only when an entry actually changes.
+"""
+
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import urllib.request
+import zipfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.json"
+TZ8 = timezone(timedelta(hours=8))
+
+PLUGINS = [
+    {
+        "id": "aloha",
+        "repo": "iSkyJIE/AlohaMusic",
+        "asset": lambda name: name.endswith(".gnoixplugin.zip"),
+        "category": "music",
+        "iconSymbol": "music.note",
+    },
+    {
+        "id": "magicdd",
+        "repo": "iSkyJIE/MagicDD_Plugin",
+        "asset": lambda name: name == "MagicDD.zip",
+        "category": "utility",
+        "iconSymbol": "arrow.down.circle.fill",
+    },
+]
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "gnoix-plugin-source-sync"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and "api.github.com" in url:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return resp.read()
+
+
+def to_tz8(iso_z):
+    dt = datetime.fromisoformat(iso_z.replace("Z", "+00:00"))
+    return dt.astimezone(TZ8).isoformat(timespec="seconds")
+
+
+def changelog_from_body(body, version):
+    lines = []
+    for raw in (body or "").splitlines():
+        line = raw.strip().lstrip("#").strip().lstrip("-*").strip()
+        if not line or line.startswith("|") or line.startswith("http"):
+            continue
+        lines.append(line)
+        if sum(len(x) for x in lines) > 300:
+            break
+    text = " ".join(lines)[:400].strip()
+    return f"{version}：{text}" if text else f"{version}：正式版发布。"
+
+
+def build_entry(cfg, previous):
+    release = json.loads(fetch(f"https://api.github.com/repos/{cfg['repo']}/releases/latest"))
+    version = release["tag_name"].lstrip("vV")
+    assets = [a for a in release["assets"] if cfg["asset"](a["name"])]
+    if len(assets) != 1:
+        raise SystemExit(f"{cfg['repo']}: expected 1 plugin asset, got {[a['name'] for a in assets]}")
+    asset = assets[0]
+
+    data = fetch(asset["browser_download_url"])
+    sha256 = hashlib.sha256(data).hexdigest()
+    digest = (asset.get("digest") or "").removeprefix("sha256:")
+    if digest and digest != sha256:
+        raise SystemExit(f"{cfg['repo']}: sha256 mismatch with release digest")
+    if len(data) != asset["size"]:
+        raise SystemExit(f"{cfg['repo']}: size mismatch with release asset")
+
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        manifests = [n for n in zf.namelist() if n == "manifest.json" or n.endswith("/manifest.json")]
+        if not manifests:
+            raise SystemExit(f"{cfg['repo']}: no manifest.json inside {asset['name']}")
+        manifest = json.loads(zf.read(sorted(manifests, key=len)[0]))
+    if manifest["id"] != cfg["id"]:
+        raise SystemExit(f"{cfg['repo']}: manifest id {manifest['id']} != {cfg['id']}")
+    if manifest["version"] != version:
+        raise SystemExit(f"{cfg['repo']}: manifest version {manifest['version']} != tag {version}")
+
+    if previous and previous.get("version") == version and previous.get("changelog"):
+        changelog = previous["changelog"]
+    else:
+        changelog = changelog_from_body(release.get("body"), version)
+
+    return {
+        "id": manifest["id"],
+        "name": manifest["name"],
+        "author": manifest.get("author", "iSkyJIE"),
+        "category": cfg["category"],
+        "iconSymbol": cfg["iconSymbol"],
+        "details": manifest.get("details", ""),
+        "filename": asset["name"],
+        "version": version,
+        "apiVersion": manifest["apiVersion"],
+        "entryClass": manifest["entryClass"],
+        "fileSize": len(data),
+        "sha256": sha256,
+        "downloadURL": asset["browser_download_url"],
+        "updatedAt": to_tz8(release["published_at"]),
+        "changelog": changelog,
+    }
+
+
+def main():
+    previous = {}
+    if INDEX.exists():
+        old = json.loads(INDEX.read_text())
+        previous = {p["id"]: p for p in old.get("plugins", [])}
+    else:
+        old = {}
+
+    plugins = [build_entry(cfg, previous.get(cfg["id"])) for cfg in PLUGINS]
+    if old.get("plugins") == plugins:
+        print("index.json unchanged")
+        return
+
+    index = {
+        "name": "iSkyJIE 插件源",
+        "updatedAt": datetime.now(TZ8).isoformat(timespec="seconds"),
+        "plugins": plugins,
+    }
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+    print("index.json updated:", ", ".join(f"{p['id']} {p['version']}" for p in plugins))
+
+
+if __name__ == "__main__":
+    main()
