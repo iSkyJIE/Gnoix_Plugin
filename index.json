@@ -1,6 +1,6 @@
 {
   "name": "iSkyJIE 插件源",
-  "updatedAt": "2027-01-02T18:25:31+08:00",
+  "updatedAt": "2027-01-02T22:00:36+08:00",
   "plugins": [
     {
       "id": "aloha",
@@ -35,6 +35,23 @@
       "downloadURL": "https://github.com/iSkyJIE/MagicDD_Plugin/releases/download/v4.10.0.196/MagicDD.zip",
       "updatedAt": "2026-12-25T06:57:46+08:00",
       "changelog": "4.10.0.196：跟进上游 Mori 4.10.0 正式版，解析引擎与网页应用更新；保留魔力去品牌、iPhone Duo 安全区适配、液态玻璃经典导航栏与跟随系统主题。"
+    },
+    {
+      "id": "androidcontainer",
+      "name": "安卓容器",
+      "author": "RayofMoss",
+      "category": "runtime",
+      "iconSymbol": "shippingbox.fill",
+      "details": "RayofMoss · 安卓容器插件",
+      "filename": "Container-1.0.2-78.4MB-54c00fb9.gnoixplugin",
+      "version": "1.0.2",
+      "apiVersion": 1,
+      "entryClass": "AndroidContainerPluginEntry",
+      "fileSize": 82223929,
+      "sha256": "54c00fb93fdb3f78d2480b532ccb74687c57e2d5d5d3c7cff29f0b3acf4c3b2e",
+      "downloadURL": "https://github.com/RayofMoss/android-container/releases/download/1.0.2/Container-1.0.2-78.4MB-54c00fb9.gnoixplugin",
+      "updatedAt": "2026-12-24T21:16:11+08:00",
+      "changelog": "1.0.2：正式版发布。"
     },
     {
       "id": "novel",
@@ -172,14 +189,14 @@
       "name": "Alxa Store",
       "iconSymbol": "storefront.fill",
       "filename": "AlxaStore.gnoixplugin",
-      "version": "1.5.0",
+      "version": "1.5.2",
       "apiVersion": 1,
       "entryClass": "AlxaSpikeEntry",
-      "fileSize": 2743792,
-      "sha256": "8731bead74307b46824099b6321fed4f8d969f1c51abde27237528df13ec78ae",
+      "fileSize": 2899348,
+      "sha256": "5c37518ad34ee20fb33a53a2916a6b9dec1d1c8c8280dd06aec5284784957850",
       "downloadURL": "https://github.com/iLuxb/Alxa-GnoixPlugin/releases/download/plugin-latest/AlxaStore.gnoixplugin",
-      "updatedAt": "2027-01-02T17:42:45+08:00",
-      "changelog": "1.5.0：🎉 元旦快乐，感谢陪伴；新增关注动态，集中查看已关注应用的更新；新增合集，可自建清单并分享；新增安装前安全检查；支持一键导入宿主商店订阅源与配置分享；支持一键回滚上一版；收藏统一为关注，源内应用也可关注；改善用户体验与性能；解决一些已知问题",
+      "updatedAt": "2027-01-02T21:09:16+08:00",
+      "changelog": "1.5.2：🎉 元旦快乐，感谢陪伴；新增已安装自动关注；新增系统翻译与自配大模型翻译；应用简介支持翻译；下载改为队列，支持全部更新；安装包管理与已安装版本提示；设置分类整理；改善用户体验与性能；解决一些已知问题",
       "category": "utility",
       "author": "Alxa Store 源"
     },
