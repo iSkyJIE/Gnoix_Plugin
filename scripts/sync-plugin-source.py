@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate index.json (Gnoix plugin source) from the latest formal
-GitHub Releases of Aloha and MagicDD.
+GitHub Releases of Aloha, MagicDD and 安卓容器 (RayofMoss).
 
 Format follows the official Gnoix plugin source
 (https://update.gnoix.com/plugins/index.json):
@@ -46,6 +46,7 @@ PLUGINS = [
         "asset": lambda name: name.endswith(".gnoixplugin.zip"),
         "category": "music",
         "iconSymbol": "music.note",
+        "author": "iSkyJIE",
     },
     {
         "id": "magicdd",
@@ -53,6 +54,16 @@ PLUGINS = [
         "asset": lambda name: name == "MagicDD.zip",
         "category": "utility",
         "iconSymbol": "arrow.down.circle.fill",
+        "author": "iSkyJIE",
+    },
+    {
+        # 安卓容器 (RayofMoss): single .gnoixplugin asset in Latest release.
+        "id": "androidcontainer",
+        "repo": "RayofMoss/android-container",
+        "asset": lambda name: name.endswith(".gnoixplugin"),
+        "category": "runtime",
+        "iconSymbol": "shippingbox.fill",
+        "author": "RayofMoss",
     },
 ]
 
@@ -118,12 +129,12 @@ def build_entry(cfg, previous):
     return {
         "id": manifest["id"],
         "name": manifest["name"],
-        "author": manifest.get("author", "iSkyJIE"),
+        "author": cfg["author"],
         "category": cfg["category"],
         "iconSymbol": cfg["iconSymbol"],
         # Prefix the summary with the source label: the store list shows
         # the summary instead of author/size/source when one exists.
-        "details": ("iSkyJIE · " + manifest["details"]) if manifest.get("details") else "",
+        "details": (cfg["author"] + " · " + manifest["details"]) if manifest.get("details") else "",
         "filename": asset["name"],
         "version": version,
         "apiVersion": manifest["apiVersion"],
