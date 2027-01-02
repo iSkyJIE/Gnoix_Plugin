@@ -1,6 +1,6 @@
 {
   "name": "iSkyJIE 插件源",
-  "updatedAt": "2027-01-01T23:17:26+08:00",
+  "updatedAt": "2027-01-02T18:25:31+08:00",
   "plugins": [
     {
       "id": "aloha",
@@ -172,14 +172,14 @@
       "name": "Alxa Store",
       "iconSymbol": "storefront.fill",
       "filename": "AlxaStore.gnoixplugin",
-      "version": "1.4.94",
+      "version": "1.5.0",
       "apiVersion": 1,
       "entryClass": "AlxaSpikeEntry",
-      "fileSize": 2461015,
-      "sha256": "fcdbfbb25ee73f02b4dd47e3027bdbbba5fc12bae6e9b34177c40b449efc2891",
+      "fileSize": 2743792,
+      "sha256": "8731bead74307b46824099b6321fed4f8d969f1c51abde27237528df13ec78ae",
       "downloadURL": "https://github.com/iLuxb/Alxa-GnoixPlugin/releases/download/plugin-latest/AlxaStore.gnoixplugin",
-      "updatedAt": "2027-01-01T22:53:50+08:00",
-      "changelog": "1.4.94：🎉 元旦快乐，感谢陪伴；新增忽略更新，可在更新中心管理已忽略的应用；首页搜索支持识别仓库链接，直达对应仓库；优化通知提示的样式与交互，支持上滑关闭；更换关联源时可直接点选全部出处；优化更新提示弹窗的细节展示；改善用户体验与性能；解决一些已知问题",
+      "updatedAt": "2027-01-02T17:42:45+08:00",
+      "changelog": "1.5.0：🎉 元旦快乐，感谢陪伴；新增关注动态，集中查看已关注应用的更新；新增合集，可自建清单并分享；新增安装前安全检查；支持一键导入宿主商店订阅源与配置分享；支持一键回滚上一版；收藏统一为关注，源内应用也可关注；改善用户体验与性能；解决一些已知问题",
       "category": "utility",
       "author": "Alxa Store 源"
     },
