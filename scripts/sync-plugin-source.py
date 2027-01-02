@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate index.json (Gnoix plugin source) from the latest formal
-GitHub Releases of Aloha, MagicDD and 安卓容器 (RayofMoss).
+GitHub Releases of Aloha, MagicDD, 安卓容器 and JIT 工具 (RayofMoss).
 
 Format follows the official Gnoix plugin source
 (https://update.gnoix.com/plugins/index.json):
@@ -63,6 +63,15 @@ PLUGINS = [
         "asset": lambda name: name.endswith(".gnoixplugin"),
         "category": "runtime",
         "iconSymbol": "shippingbox.fill",
+        "author": "RayofMoss",
+    },
+    {
+        # JIT 工具 (RayofMoss stikjit-plugin): single .gnoixplugin asset.
+        "id": "stikjit",
+        "repo": "RayofMoss/stikjit-plugin",
+        "asset": lambda name: name.endswith(".gnoixplugin"),
+        "category": "runtime",
+        "iconSymbol": "bolt.fill",
         "author": "RayofMoss",
     },
 ]
