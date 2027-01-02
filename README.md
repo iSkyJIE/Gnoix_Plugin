@@ -14,7 +14,7 @@
 ## 插件源 / Plugin source
 
 本仓库同时是 iSkyJIE 的 Gnoix 插件源，收录 **Aloha**、**魔力（MagicDD）**
-的正式版、RayofMoss 的安卓容器正式版，以及 Gnoix 官方源、Alxa Store 源与牛哥插件源的全部插件。在 Gnoix 插件源里订阅下面的地址
+的正式版、RayofMoss 的安卓容器与 JIT 工具正式版，以及 Gnoix 官方源、Alxa Store 源与牛哥插件源的全部插件。在 Gnoix 插件源里订阅下面的地址
 即可安装与更新：
 
 ```

@@ -1,6 +1,6 @@
 {
   "name": "iSkyJIE 插件源",
-  "updatedAt": "2027-01-02T22:00:36+08:00",
+  "updatedAt": "2027-01-02T22:10:39+08:00",
   "plugins": [
     {
       "id": "aloha",
@@ -52,6 +52,23 @@
       "downloadURL": "https://github.com/RayofMoss/android-container/releases/download/1.0.2/Container-1.0.2-78.4MB-54c00fb9.gnoixplugin",
       "updatedAt": "2026-12-24T21:16:11+08:00",
       "changelog": "1.0.2：正式版发布。"
+    },
+    {
+      "id": "stikjit",
+      "name": "JIT 工具",
+      "author": "RayofMoss",
+      "category": "runtime",
+      "iconSymbol": "bolt.fill",
+      "details": "RayofMoss · JIT 工具：回环检测、DDI 挂载、JIT 启动与脚本选择。",
+      "filename": "StikJITPlugin-1.0.1-3.0MB-fb41ea53.gnoixplugin",
+      "version": "1.0.1",
+      "apiVersion": 1,
+      "entryClass": "StikJITPluginEntry",
+      "fileSize": 3024570,
+      "sha256": "fb41ea53eaf392afa9650963f4a7fb204d8367478e3702f93737273408f9c5a4",
+      "downloadURL": "https://github.com/RayofMoss/stikjit-plugin/releases/download/1.0.1/StikJITPlugin-1.0.1-3.0MB-fb41ea53.gnoixplugin",
+      "updatedAt": "2026-12-23T12:16:24+08:00",
+      "changelog": "1.0.1：正式版发布。"
     },
     {
       "id": "novel",
